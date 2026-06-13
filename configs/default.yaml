@@ -1,0 +1,25 @@
+version: "1.0.0"
+experiment_name: "credit-risk"
+mlflow_uri: "mlruns"
+
+data_dir: "data/raw"
+val_size: 0.2
+
+model_params:
+  lgb_n_estimators: 1000
+  lgb_learning_rate: 0.05
+  lgb_num_leaves: 63
+  xgb_n_estimators: 800
+  xgb_max_depth: 6
+
+ab_testing:
+  champion_weight: 0.90
+  challenger_weight: 0.10
+  min_samples_for_promotion: 1000
+  improvement_threshold: 0.005
+
+monitoring:
+  psi_alert_threshold: 0.2
+  psi_warn_threshold: 0.1
+  drift_check_frequency_hours: 24
+  retrain_trigger_psi: 0.25
